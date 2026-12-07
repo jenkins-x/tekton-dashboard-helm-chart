@@ -4,6 +4,8 @@
 ingress:
   enabled: true
   host: tekton-dashboard.acme.com
+  annotations:
+    kubernetes.io/ingress.class: nginx
   tls:
     enabled: true
     secretName: example.com
@@ -120,3 +122,6 @@ args:
   read-only: "true"
   stream-logs: "true"
   triggers-namespace: tekton-pipelines
+jxRequirements:
+  ingress:
+    annotations: {}

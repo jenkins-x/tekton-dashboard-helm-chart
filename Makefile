@@ -9,9 +9,9 @@ fetch:
 	rm -f ${CHART_DIR}/templates/*.yaml
 	mkdir -p ${CHART_DIR}/templates
 ifeq ($(CHART_VERSION),latest)
-	curl -sS https://storage.googleapis.com/tekton-releases/dashboard/latest/release.yaml > ${RESOURCE_YAML}
+	curl -LsS https://infra.tekton.dev/tekton-releases/dashboard/latest/release.yaml > ${RESOURCE_YAML}
 else
-	curl -sS https://storage.googleapis.com/tekton-releases/dashboard/previous/v${CHART_VERSION}/release.yaml > ${RESOURCE_YAML}
+	curl -LsS https://infra.tekton.dev/tekton-releases/dashboard/previous/v${CHART_VERSION}/release.yaml > ${RESOURCE_YAML}
 endif
   # Split and rename resource.yaml
 	jx gitops split -d ${CHART_DIR}/templates
